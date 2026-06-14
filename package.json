@@ -1,0 +1,23 @@
+{
+  "name": "nightfall",
+  "version": "1.0.0",
+  "description": "Javascript Nightfall Project",
+  "keywords": [
+    "nightfall"
+  ],
+  "homepage": "https://github.com/bschmisseur/nightfall#readme",
+  "bugs": {
+    "url": "https://github.com/bschmisseur/nightfall/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bschmisseur/nightfall.git"
+  },
+  "license": "ISC",
+  "author": "Bryce Schmisseur",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "nodemon src/index.js"
+  }
+}
