@@ -1,0 +1,44 @@
+services:
+  api:
+    build: .                        # Build from our Dockerfile
+    container_name: my-app-api
+    restart: unless-stopped
+    ports:
+      - "3000:3000"                 # host:container
+    environment:
+      - PORT=${PORT}
+      - MONGO_URI=${MONGO_URI}
+    env_file:
+      - .env
+    depends_on:
+      mongo:
+        condition: service_healthy  # Wait until Mongo passes its health check
+    networks:
+      - app-network
+
+  mongo:
+    image: mongo:7                  # Pin to a major version
+    container_name: my-app-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"   # This line is required to reach Mongo from your Mac
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: secret
+      MONGO_INITDB_DATABASE: myapp
+    volumes:
+      - mongo-data:/data/db        # Persist data across container restarts
+    networks:
+      - app-network
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  mongo-data:                       # Named volume — managed by Docker
+
+networks:
+  app-network:
+    driver: bridge
